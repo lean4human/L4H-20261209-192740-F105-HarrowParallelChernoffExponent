@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-192740-F105-HarrowParallelChernoffExponent",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\mathcal M,\\overline{\\mathcal M}$ be the two entanglement-breaking channels of Example 5, from the two qubits $A,C$ to the qubit $B$. Let $\\lvert 0\\rangle,\\lvert 1\\rangle$ be the computational basis and $\\lvert\\pm\\rangle=(\\lvert0\\rangle\\pm\\lvert1\\rangle)/\\sqrt{2}$ the Hadamard basis. On product density matrices $\\rho\\otimes\\gamma$ in the order $A,C$, the channels are given by\n$$\n\\begin{aligned}\n\\mathcal M(\\rho\\otimes\\gamma)\n&= \\lvert0\\rangle\\langle0\\rvert\\,\\langle0\\rvert\\gamma\\lvert0\\rangle\\\\\n&\\qquad {}+ \\lvert0\\rangle\\langle0\\rvert\\,\\langle1\\rvert\\gamma\\lvert1\\rangle\\,\\langle0\\rvert\\rho\\lvert0\\rangle\\\\\n&\\qquad {}+ \\tfrac{I_B}{2}\\,\\langle1\\rvert\\gamma\\lvert1\\rangle\\,\\langle1\\rvert\\rho\\lvert1\\rangle,\\\\\n\\overline{\\mathcal M}(\\rho\\otimes\\gamma)\n&= \\lvert+\\rangle\\langle+\\rvert\\,\\langle0\\rvert\\gamma\\lvert0\\rangle\\\\\n&\\qquad {}+ \\lvert1\\rangle\\langle1\\rvert\\,\\langle1\\rvert\\gamma\\lvert1\\rangle\\,\\langle+\\rvert\\rho\\lvert+\\rangle\\\\\n&\\qquad {}+ \\tfrac{I_B}{2}\\,\\langle1\\rvert\\gamma\\lvert1\\rangle\\,\\langle-\\rvert\\rho\\lvert-\\rangle.\n\\end{aligned}\n$$\nExtend both maps by complex linearity. For $n\\ge 1$, put $\\Delta_n=\\mathcal M^{\\otimes n}-\\overline{\\mathcal M}^{\\otimes n}$. The optimal equal-prior error for $n$ parallel uses is\n$$\nP_{e,\\mathbb P}^{(n)}=\\tfrac12\\left(1-\\tfrac12\\lVert\\Delta_n\\rVert_\\diamond\\right),\n\\qquad\n\\lVert\\Delta_n\\rVert_\\diamond\n=\\sup_{\\substack{\\sigma\\succeq 0\\\\\\operatorname{Tr}\\sigma=1}}\n\\bigl\\lVert(\\Delta_n\\otimes\\operatorname{id}_{R})(\\sigma)\\bigr\\rVert_1 .\n$$\nHere $\\sigma$ ranges over states on $(A\\otimes C)^{\\otimes n}\\otimes R$, where $R$ has dimension $4^n$, and $\\lVert\\cdot\\rVert_1$ is the trace norm.\n\nIs the parallel quantum Chernoff exponent\n$$\nC^{\\mathbb P}(\\mathcal M,\\overline{\\mathcal M})\n= \\lim_{n\\to\\infty}-\\frac{1}{n}\\log_2 P_{e,\\mathbb P}^{(n)}\n$$\nequal to $1$? The limit is taken in the extended reals, with $-\\log_2 0=+\\infty$.",
+          "title": "Salek–Hayashi–Winter’s conjecture on the Harrow channels’ parallel quantum Chernoff exponent",
+          "value": "The conjecture asks whether the pure outputs on the input $|00\\rangle$ give the optimal asymptotic parallel rate for a pair whose adaptive error vanishes after two uses."
+        },
+        "zh": {
+          "statement": "设 $\\mathcal M,\\overline{\\mathcal M}$ 为例 5 中的两个纠缠破坏信道。输入为量子比特 $A,C$，输出为量子比特 $B$。记计算基为 $\\lvert0\\rangle,\\lvert1\\rangle$，Hadamard 基为 $\\lvert\\pm\\rangle=(\\lvert0\\rangle\\pm\\lvert1\\rangle)/\\sqrt{2}$。对按 $A,C$ 排列的乘积密度矩阵 $\\rho\\otimes\\gamma$，两个信道由下式给出\n$$\n\\begin{aligned}\n\\mathcal M(\\rho\\otimes\\gamma)\n&= \\lvert0\\rangle\\langle0\\rvert\\,\\langle0\\rvert\\gamma\\lvert0\\rangle\\\\\n&\\qquad {}+ \\lvert0\\rangle\\langle0\\rvert\\,\\langle1\\rvert\\gamma\\lvert1\\rangle\\,\\langle0\\rvert\\rho\\lvert0\\rangle\\\\\n&\\qquad {}+ \\tfrac{I_B}{2}\\,\\langle1\\rvert\\gamma\\lvert1\\rangle\\,\\langle1\\rvert\\rho\\lvert1\\rangle,\\\\\n\\overline{\\mathcal M}(\\rho\\otimes\\gamma)\n&= \\lvert+\\rangle\\langle+\\rvert\\,\\langle0\\rvert\\gamma\\lvert0\\rangle\\\\\n&\\qquad {}+ \\lvert1\\rangle\\langle1\\rvert\\,\\langle1\\rvert\\gamma\\lvert1\\rangle\\,\\langle+\\rvert\\rho\\lvert+\\rangle\\\\\n&\\qquad {}+ \\tfrac{I_B}{2}\\,\\langle1\\rvert\\gamma\\lvert1\\rangle\\,\\langle-\\rvert\\rho\\lvert-\\rangle.\n\\end{aligned}\n$$\n将两个映射按复线性延拓。对 $n\\ge 1$，令 $\\Delta_n=\\mathcal M^{\\otimes n}-\\overline{\\mathcal M}^{\\otimes n}$。等先验概率下，并行使用 $n$ 次的最小判别错误概率为\n$$\nP_{e,\\mathbb P}^{(n)}=\\tfrac12\\left(1-\\tfrac12\\lVert\\Delta_n\\rVert_\\diamond\\right),\n\\qquad\n\\lVert\\Delta_n\\rVert_\\diamond\n=\\sup_{\\substack{\\sigma\\succeq 0\\\\\\operatorname{Tr}\\sigma=1}}\n\\bigl\\lVert(\\Delta_n\\otimes\\operatorname{id}_{R})(\\sigma)\\bigr\\rVert_1 .\n$$\n其中 $\\sigma$ 遍历 $(A\\otimes C)^{\\otimes n}\\otimes R$ 上的所有量子态，参考系统 $R$ 的维数为 $4^n$，$\\lVert\\cdot\\rVert_1$ 表示迹范数。\n\n问并行量子 Chernoff 指数\n$$\nC^{\\mathbb P}(\\mathcal M,\\overline{\\mathcal M})\n= \\lim_{n\\to\\infty}-\\frac{1}{n}\\log_2 P_{e,\\mathbb P}^{(n)}\n$$\n是否等于 $1$？极限在扩展实数中取，约定 $-\\log_2 0=+\\infty$。",
+          "title": "Salek–Hayashi–Winter 关于 Harrow 信道对并行量子 Chernoff 指数的猜想",
+          "value": "这条猜想询问输入 $|00\\rangle$ 所产生的两个纯输出态是否给出最优的渐近并行判别速率。这对信道只需两次自适应使用即可无误区分。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Farzin Salek",
+          "Masahito Hayashi",
+          "Andreas Winter"
+        ],
+        "locator": "§IV.B, Example 5, final paragraph on printed and PDF p. 14. The channel definitions are on p. 13. The equal-prior parallel error and Chernoff limit are defined in §IV.A, p. 11.",
+        "path": "README.md",
+        "prior_credit": "Harrow et al. defined the channel pair. Salek, Hayashi and Winter give a base-two lower bound of 1 and an upper bound of approximately 13.83, and conjecture that the lower bound is sharp. TrureTuring refutes the conjecture in the cited fixed declaration.",
+        "revision": "a5ee6815a1150264380b8823e7215629172feb98",
+        "sha256": "63d54eeb0e426ce061412e28e30256dee2f2debc6d11dcfce7fd3b040413c24e"
+      },
+      "state": "preparing",
+      "target_digest": "03f54beb574417fe46bb0682c1652f61454793f808c0b40970898dec9e2b45af"
+    }
+  }
 }
