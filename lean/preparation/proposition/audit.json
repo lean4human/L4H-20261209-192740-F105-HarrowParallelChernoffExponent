@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The off-diagonal output entries and the off-diagonal inputs discarded by the computational-basis measurements give zero contributions.",
+      "clause": "first-channel",
+      "conclusion": "The computational-basis branch for control zero prepares output zero, and the control-one branch selects output zero or the maximally mixed state.",
+      "definitions": "The three diagonal inputs with indices zero-zero, one-zero and zero-one contribute to the zero projector. The one-one entry contributes half to each output diagonal.",
+      "dependencies": "The matrix map uses complex linearity and computational-basis matrix entries. The complex-linear extension is fixed by density matrices spanning the input matrix space.",
+      "hypotheses": "The first tensor factor is the data qubit A and the second is the control qubit C. The displayed formula on product density matrices is extended by complex linearity.",
+      "nonvacuity": "The input matrix unit for both qubits in basis state zero yields a trace-one output projector.",
+      "quantifiers": "The coordinate map specifies every output matrix entry for each complex input matrix on two qubits.",
+      "scope_and_credit": "Example 5 on page thirteen states this map from Harrow, Hassidim, Leung and Watrous. Salek, Hayashi and Winter adopt it for their conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The control-zero term survives on the output off-diagonal, and the control-one coherence terms carry the signs of the appropriate Hadamard expectations.",
+      "clause": "second-channel",
+      "conclusion": "The plus outcome on the control-one branch prepares the one projector. The minus outcome prepares the maximally mixed state, giving a factor of one quarter on its diagonal coefficient.",
+      "definitions": "The control-zero diagonal sum times one half gives the plus projector. In the control-one block the four-entry sum and the signed sum represent the plus and minus measurements.",
+      "dependencies": "The map uses complex-linear matrix coordinates. The maximally mixed output has diagonal entries equal to one half.",
+      "hypotheses": "Control is measured in the computational basis of C. Conditional on control one, A is measured in the Hadamard basis normalized by the square root of two.",
+      "nonvacuity": "The input with both qubits in basis state zero produces the plus projector, so this map already differs from the first map on a product input.",
+      "quantifiers": "The coordinate map describes all four output entries for every complex input matrix on the same ordered pair of qubits.",
+      "scope_and_credit": "The barred map is the second Harrow channel in the displayed equations and accompanying branch description on page thirteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One use recovers the original map. Lean defines a zeroth tensor power by the empty product without affecting the limit at infinity.",
+      "clause": "parallel-powers",
+      "conclusion": "The signed difference uses the tensor power of the first map minus the tensor power of the second map.",
+      "definitions": "A matrix unit indexed by two strings has an output entry equal to the product of the single-copy entries. The sum extends this tensor power to every matrix.",
+      "dependencies": "The finite matrix-unit basis and its product form give the complex-linear tensor power. The target forms the pairwise difference in parallelError.",
+      "hypotheses": "All calls use the same unknown member of the fixed channel pair, with input indices ordered as data qubit then control qubit.",
+      "nonvacuity": "The string index admits constant strings for every number of uses. The tensor power acts on arbitrary matrices and thus includes entangled inputs.",
+      "quantifiers": "The quantity is defined for each positive integer number of channel calls. The matrix units run over all pairs of input strings.",
+      "scope_and_credit": "Section Four, subsection A on page eleven supplies the parallel strategy. The pair itself comes from Example 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An input-sized reference suffices in finite dimensions. The paper can use pure states without loss, and convexity gives the same supremum over all density matrices.",
+      "clause": "reference-and-state-optimization",
+      "conclusion": "The supremum collects the trace norms of the channel difference applied on the input with the identity map on the reference.",
+      "definitions": "The reference has the same index type as the whole channel input. Four basis states per use yield the stated reference dimension.",
+      "dependencies": "The tensor-product matrix map uses the standard matrix-unit bases and reindexes the row and column pairs. The norm is the trace of the positive square root of the Gram matrix.",
+      "hypotheses": "Positive semidefiniteness and trace one define the admissible complex matrices, including pure and mixed states across the input and the reference.",
+      "nonvacuity": "A projector onto any joint computational basis vector is positive semidefinite with trace one, so the supremum has a nonempty domain.",
+      "quantifiers": "The supremum ranges over every joint density matrix on the full input and its reference. There is one such optimization for each call count.",
+      "scope_and_credit": "Page eleven allows unrestricted quantum input and an input-sized reference. This norm formula uses the Hermitian channel difference occurring in the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero matrix has trace norm zero, and the Gram construction applies to singular matrices as well.",
+      "clause": "trace-norm",
+      "conclusion": "The real part of the square-root trace is the trace norm, included as a nonnegative extended real by diamondNorm.",
+      "definitions": "The positive square root of the adjoint times the matrix has the singular values on its spectrum. Its trace is their sum.",
+      "dependencies": "Mathlib provides the matrix adjoint, matrix multiplication, positive square root by continuous functional calculus and trace.",
+      "hypotheses": "The matrices are finite-dimensional and complex. The Gram matrix is positive semidefinite even when the Hermitian output difference has negative eigenvalues.",
+      "nonvacuity": "The output matrices of a normalized joint density input are finite and the trace-norm value is defined for each amplified output.",
+      "quantifiers": "The trace norm applies to every amplified output matrix in the supremum, with the output qubits and the reference as its indices.",
+      "scope_and_credit": "The trace norm in the frozen manuscript supplies the standard finite-dimensional realization of the channel norm on page eleven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trace distance of two density outputs is at most two in the unnormalized trace-norm convention, so truncated subtraction agrees with ordinary nonnegative subtraction.",
+      "clause": "equal-prior-error",
+      "conclusion": "The formula is the optimal equal-prior discrimination error after optimizing both the joint input and the binary test.",
+      "definitions": "One half multiplies one minus half of the stabilized trace norm of the difference of the two tensor powers.",
+      "dependencies": "The Helstrom formula on page eleven applies after treating the tensor powers as the competing channels and using the stabilized norm.",
+      "hypotheses": "Each hypothesis has prior probability one half. Both maps are quantum channels, so each output with its reference is a density matrix.",
+      "nonvacuity": "The admissible set contains density matrices, and the error lies between zero and one half, including either endpoint if applicable.",
+      "quantifiers": "For each positive integer number of parallel uses, the optimized error is the single scalar given by the norm formula.",
+      "scope_and_credit": "The clause belongs to the definition in Section Four, subsection A. The target concerns the fixed pair from Example 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero error gives positive infinity for every positive call count. The extra Lean value at zero has no effect on convergence along the natural numbers at infinity.",
+      "clause": "base-two-exponent",
+      "conclusion": "The normalization gives the negative base-two logarithm of the error divided by the call count.",
+      "definitions": "The negative natural logarithm of the error is multiplied by the reciprocal of the real call count times the natural logarithm of two.",
+      "dependencies": "The expression uses the extended logarithm of the nonnegative error and the real logarithm of two for change of base.",
+      "hypotheses": "The argument of the logarithm is the optimized equal-prior parallel error, and the codomain of the exponent is the extended reals.",
+      "nonvacuity": "The extended logarithm assigns a value even at error zero. The normalization is finite and positive for every positive call count.",
+      "quantifiers": "For each positive integer number of calls the per-call exponent is defined, and the asymptotic variable tends to infinity through the natural numbers.",
+      "scope_and_credit": "The logarithm convention is stated in Section Two. Section Four, subsection A defines the parallel limit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Any finite prefix is irrelevant to convergence. The codomain admits positive infinity when a positive call count has zero error.",
+      "clause": "conjectured-limit",
+      "conclusion": "The affirmative proposition asserts that the exponent equals one, which is the conjectured sharpness of the achievable rate from the source input.",
+      "definitions": "The proposition is convergence in the topology of the extended reals to the finite point one.",
+      "dependencies": "The proposition depends on the frozen exponent, both channels, the tensor powers, the stabilized trace norm, and the parallel error.",
+      "hypotheses": "The sequence uses just the two fixed Harrow channels, positive use counts in the tail, and the unrestricted parallel error optimization.",
+      "nonvacuity": "The source computes a rate of one for its chosen input, while the optimized error over parallel strategies defines a separate limit whose value is the question.",
+      "quantifiers": "The only asymptotic quantification is convergence of the entire sequence of optimal parallel exponents as the number of uses tends to infinity.",
+      "scope_and_credit": "Salek, Hayashi and Winter pose the equality in the last paragraph of Example 5. Harrow and coauthors supplied the channels, and Trureturing supplies a later formal refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9efd359d44d75c30abdb55b18e85ed7c56ffbe4ac44ff642eb2dd7eeb1f0e1f3",
+  "repository": "lean4human/L4H-20261209-192740-F105-HarrowParallelChernoffExponent",
+  "reviewer_operation": "site-review-hbBLK76AKUJKmPnDE0L8beUc2-u7YhBi_o-tTL4izjY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Example Five supplies both channel maps and its final paragraph asks whether the parallel exponent equals one. Section Four, subsection A supplies the optimization over quantum strategies, the equal-prior error, and the parallel limit. The eight clauses account for both maps and their tensor powers, the reference and full density-matrix domain, the trace norm, the error normalization, the logarithm and zero-error convention, and convergence to the stated value.",
+  "source_digest": "89ff5a078c2d11a18b2cc397eb73bf91cf3cbe02286f6817936102a7dfa2c89e",
+  "target_id": "proposition"
+}

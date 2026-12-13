@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "\\mathcal M(\\rho\\otimes\\gamma)\n&= \\lvert0\\rangle\\langle0\\rvert\\,\\langle0\\rvert\\gamma\\lvert0\\rangle\\\\\n&\\qquad {}+ \\lvert0\\rangle\\langle0\\rvert\\,\\langle1\\rvert\\gamma\\lvert1\\rangle\\,\\langle0\\rvert\\rho\\lvert0\\rangle\\\\\n&\\qquad {}+ \\tfrac{I_B}{2}\\,\\langle1\\rvert\\gamma\\lvert1\\rangle\\,\\langle1\\rvert\\rho\\lvert1\\rangle,\\\\",
+      "id": "first-channel",
+      "lean_fragment": "noncomputable def HarrowParallelChernoff.harrowM : HarrowParallelChernoff.MatrixMap (Fin 2 × Fin 2) (Fin 2) ℂ where\n  toFun x := fun c d =>\n    if c = d then\n      (if c = 0 then x (0, 0) (0, 0) + x (1, 0) (1, 0) + x (0, 1) (0, 1) else 0) +\n        x (1, 1) (1, 1) / 2\n    else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\overline{\\mathcal M}(\\rho\\otimes\\gamma)\n&= \\lvert+\\rangle\\langle+\\rvert\\,\\langle0\\rvert\\gamma\\lvert0\\rangle\\\\\n&\\qquad {}+ \\lvert1\\rangle\\langle1\\rvert\\,\\langle1\\rvert\\gamma\\lvert1\\rangle\\,\\langle+\\rvert\\rho\\lvert+\\rangle\\\\\n&\\qquad {}+ \\tfrac{I_B}{2}\\,\\langle1\\rvert\\gamma\\lvert1\\rangle\\,\\langle-\\rvert\\rho\\lvert-\\rangle.",
+      "id": "second-channel",
+      "lean_fragment": "noncomputable def HarrowParallelChernoff.harrowMbar : HarrowParallelChernoff.MatrixMap (Fin 2 × Fin 2) (Fin 2) ℂ where\n  toFun x := fun c d =>\n    (x (0, 0) (0, 0) + x (1, 0) (1, 0)) / 2 +\n    (if c = 1 ∧ d = 1 then\n      (x (0, 1) (0, 1) + x (0, 1) (1, 1) + x (1, 1) (0, 1) + x (1, 1) (1, 1)) / 2\n    else 0) +\n    (if c = d then\n      (x (0, 1) (0, 1) - x (0, 1) (1, 1) - x (1, 1) (0, 1) + x (1, 1) (1, 1)) / 4\n    else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Extend both maps by complex linearity. For $n\\ge 1$, put $\\Delta_n=\\mathcal M^{\\otimes n}-\\overline{\\mathcal M}^{\\otimes n}$. The optimal equal-prior error for $n$ parallel uses is",
+      "id": "parallel-powers",
+      "lean_fragment": "noncomputable def HarrowParallelChernoff.tensorPow {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ]\n    (φ : HarrowParallelChernoff.MatrixMap ι κ ℂ) (n : ℕ) :\n    HarrowParallelChernoff.MatrixMap (Fin n → ι) (Fin n → κ) ℂ where\n  toFun x := fun c d => ∑ a, ∑ b, x a b * ∏ k, φ (single (a k) (b k) 1) (c k) (d k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\lVert\\Delta_n\\rVert_\\diamond\n=\\sup_{\\substack{\\sigma\\succeq 0\\\\\\operatorname{Tr}\\sigma=1}}\n\\bigl\\lVert(\\Delta_n\\otimes\\operatorname{id}_{R})(\\sigma)\\bigr\\rVert_1 .\n$$\nHere $\\sigma$ ranges over states on $(A\\otimes C)^{\\otimes n}\\otimes R$, where $R$ has dimension $4^n$, and $\\lVert\\cdot\\rVert_1$",
+      "id": "reference-and-state-optimization",
+      "lean_fragment": "noncomputable def HarrowParallelChernoff.diamondNorm {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ]\n    (φ : HarrowParallelChernoff.MatrixMap ι κ ℂ) : ℝ≥0∞ :=\n  sSup {r | ∃ ρ : Matrix (ι × ι) (ι × ι) ℂ,\n    ρ.PosSemidef ∧ ρ.trace = 1 ∧\n      r = ENNReal.ofReal (HarrowParallelChernoff.traceNorm\n        (HarrowParallelChernoff.kron φ (LinearMap.id : HarrowParallelChernoff.MatrixMap ι ι ℂ) ρ))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\sigma$ ranges over states on $(A\\otimes C)^{\\otimes n}\\otimes R$, where $R$ has dimension $4^n$, and $\\lVert\\cdot\\rVert_1$ is the trace norm.",
+      "id": "trace-norm",
+      "lean_fragment": "noncomputable def HarrowParallelChernoff.traceNorm {m n R : Type*}\n    [Fintype m] [Fintype n] [RCLike R] (A : Matrix m n R) : ℝ :=\n  open MatrixOrder in\n  RCLike.re (CFC.sqrt (Aᴴ * A)).trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The optimal equal-prior error for $n$ parallel uses is\n$$\nP_{e,\\mathbb P}^{(n)}=\\tfrac12\\left(1-\\tfrac12\\lVert\\Delta_n\\rVert_\\diamond\\right),",
+      "id": "equal-prior-error",
+      "lean_fragment": "noncomputable def HarrowParallelChernoff.parallelError (n : ℕ) : ℝ≥0∞ :=\n  (1 - HarrowParallelChernoff.diamondNorm\n    (HarrowParallelChernoff.tensorPow HarrowParallelChernoff.harrowM n -\n      HarrowParallelChernoff.tensorPow HarrowParallelChernoff.harrowMbar n) / 2) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the parallel quantum Chernoff exponent\n$$\nC^{\\mathbb P}(\\mathcal M,\\overline{\\mathcal M})\n= \\lim_{n\\to\\infty}-\\frac{1}{n}\\log_2 P_{e,\\mathbb P}^{(n)}\n$$\nequal to $1$? The limit is taken in the extended reals, with $-\\log_2 0=+\\infty$.",
+      "id": "base-two-exponent",
+      "lean_fragment": "noncomputable def HarrowParallelChernoff.exponent (n : ℕ) : EReal :=\n  (((n : ℝ) * Real.log 2)⁻¹ : ℝ) * (-ENNReal.log (HarrowParallelChernoff.parallelError n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the parallel quantum Chernoff exponent\n$$\nC^{\\mathbb P}(\\mathcal M,\\overline{\\mathcal M})\n= \\lim_{n\\to\\infty}-\\frac{1}{n}\\log_2 P_{e,\\mathbb P}^{(n)}\n$$\nequal to $1$? The limit is taken in the extended reals, with $-\\log_2 0=+\\infty$.",
+      "id": "conjectured-limit",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  Tendsto HarrowParallelChernoff.exponent atTop (𝓝 (1 : EReal))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-603ce35caaffc0beb458eb2a4cbb4a01395af368",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement fixes the two channel maps and asks whether the optimal equal-prior parallel error exponent, with an input-sized reference and logarithms to base two, converges to one in the extended reals.",
+      "credit": "Farzin Salek, Masahito Hayashi and Andreas Winter posed the conjecture in the closing paragraph of Example Five. Aram Harrow, Avinatan Hassidim, Debbie Leung and John Watrous introduced the channel pair. Trureturing later supplied a formal refutation.",
+      "motivation": "Using the computational basis state labeled zero for each input qubit produces two pure output states and achieves a parallel Chernoff rate of one. The conjecture asks whether unrestricted parallel discrimination can improve that rate. Two adaptive uses suffice for perfect discrimination.",
+      "statement": "Let $\\mathcal M,\\overline{\\mathcal M}$ be the two entanglement-breaking channels of Example 5, from the two qubits $A,C$ to the qubit $B$. Let $\\lvert 0\\rangle,\\lvert 1\\rangle$ be the computational basis and $\\lvert\\pm\\rangle=(\\lvert0\\rangle\\pm\\lvert1\\rangle)/\\sqrt{2}$ the Hadamard basis. On product density matrices $\\rho\\otimes\\gamma$ in the order $A,C$, the channels are given by\n$$\n\\begin{aligned}\n\\mathcal M(\\rho\\otimes\\gamma)\n&= \\lvert0\\rangle\\langle0\\rvert\\,\\langle0\\rvert\\gamma\\lvert0\\rangle\\\\\n&\\qquad {}+ \\lvert0\\rangle\\langle0\\rvert\\,\\langle1\\rvert\\gamma\\lvert1\\rangle\\,\\langle0\\rvert\\rho\\lvert0\\rangle\\\\\n&\\qquad {}+ \\tfrac{I_B}{2}\\,\\langle1\\rvert\\gamma\\lvert1\\rangle\\,\\langle1\\rvert\\rho\\lvert1\\rangle,\\\\\n\\overline{\\mathcal M}(\\rho\\otimes\\gamma)\n&= \\lvert+\\rangle\\langle+\\rvert\\,\\langle0\\rvert\\gamma\\lvert0\\rangle\\\\\n&\\qquad {}+ \\lvert1\\rangle\\langle1\\rvert\\,\\langle1\\rvert\\gamma\\lvert1\\rangle\\,\\langle+\\rvert\\rho\\lvert+\\rangle\\\\\n&\\qquad {}+ \\tfrac{I_B}{2}\\,\\langle1\\rvert\\gamma\\lvert1\\rangle\\,\\langle-\\rvert\\rho\\lvert-\\rangle.\n\\end{aligned}\n$$\nExtend both maps by complex linearity. For $n\\ge 1$, put $\\Delta_n=\\mathcal M^{\\otimes n}-\\overline{\\mathcal M}^{\\otimes n}$. The optimal equal-prior error for $n$ parallel uses is\n$$\nP_{e,\\mathbb P}^{(n)}=\\tfrac12\\left(1-\\tfrac12\\lVert\\Delta_n\\rVert_\\diamond\\right),\n\\qquad\n\\lVert\\Delta_n\\rVert_\\diamond\n=\\sup_{\\substack{\\sigma\\succeq 0\\\\\\operatorname{Tr}\\sigma=1}}\n\\bigl\\lVert(\\Delta_n\\otimes\\operatorname{id}_{R})(\\sigma)\\bigr\\rVert_1 .\n$$\nHere $\\sigma$ ranges over states on $(A\\otimes C)^{\\otimes n}\\otimes R$, where $R$ has dimension $4^n$, and $\\lVert\\cdot\\rVert_1$ is the trace norm.\n\nIs the parallel quantum Chernoff exponent\n$$\nC^{\\mathbb P}(\\mathcal M,\\overline{\\mathcal M})\n= \\lim_{n\\to\\infty}-\\frac{1}{n}\\log_2 P_{e,\\mathbb P}^{(n)}\n$$\nequal to $1$? The limit is taken in the extended reals, with $-\\log_2 0=+\\infty$.",
+      "title": "Salek–Hayashi–Winter’s conjecture on the Harrow channels’ parallel quantum Chernoff exponent"
+    },
+    "zh": {
+      "contribution": "形式化固定原文给出的两个信道，采用等先验、与全部输入等维的参考系统和以二为底的对数，询问最优并行判别错误指数是否在扩展实数中收敛到一。",
+      "credit": "Farzin Salek、Masahito Hayashi 和 Andreas Winter在例五末段提出此猜想。Aram Harrow、Avinatan Hassidim、Debbie Leung 和 John Watrous引入该信道对。Trureturing 后来给出形式化否证。",
+      "motivation": "两个输入量子比特都取计算基中标为零的状态时，两个信道分别产生一个纯输出态，所得并行判别速率为一。猜想询问允许所有并行策略时能否提高这一速率。这对信道用两次自适应调用即可无误区分。",
+      "statement": "设 $\\mathcal M,\\overline{\\mathcal M}$ 为例 5 中的两个纠缠破坏信道。输入为量子比特 $A,C$，输出为量子比特 $B$。记计算基为 $\\lvert0\\rangle,\\lvert1\\rangle$，Hadamard 基为 $\\lvert\\pm\\rangle=(\\lvert0\\rangle\\pm\\lvert1\\rangle)/\\sqrt{2}$。对按 $A,C$ 排列的乘积密度矩阵 $\\rho\\otimes\\gamma$，两个信道由下式给出\n$$\n\\begin{aligned}\n\\mathcal M(\\rho\\otimes\\gamma)\n&= \\lvert0\\rangle\\langle0\\rvert\\,\\langle0\\rvert\\gamma\\lvert0\\rangle\\\\\n&\\qquad {}+ \\lvert0\\rangle\\langle0\\rvert\\,\\langle1\\rvert\\gamma\\lvert1\\rangle\\,\\langle0\\rvert\\rho\\lvert0\\rangle\\\\\n&\\qquad {}+ \\tfrac{I_B}{2}\\,\\langle1\\rvert\\gamma\\lvert1\\rangle\\,\\langle1\\rvert\\rho\\lvert1\\rangle,\\\\\n\\overline{\\mathcal M}(\\rho\\otimes\\gamma)\n&= \\lvert+\\rangle\\langle+\\rvert\\,\\langle0\\rvert\\gamma\\lvert0\\rangle\\\\\n&\\qquad {}+ \\lvert1\\rangle\\langle1\\rvert\\,\\langle1\\rvert\\gamma\\lvert1\\rangle\\,\\langle+\\rvert\\rho\\lvert+\\rangle\\\\\n&\\qquad {}+ \\tfrac{I_B}{2}\\,\\langle1\\rvert\\gamma\\lvert1\\rangle\\,\\langle-\\rvert\\rho\\lvert-\\rangle.\n\\end{aligned}\n$$\n将两个映射按复线性延拓。对 $n\\ge 1$，令 $\\Delta_n=\\mathcal M^{\\otimes n}-\\overline{\\mathcal M}^{\\otimes n}$。等先验概率下，并行使用 $n$ 次的最小判别错误概率为\n$$\nP_{e,\\mathbb P}^{(n)}=\\tfrac12\\left(1-\\tfrac12\\lVert\\Delta_n\\rVert_\\diamond\\right),\n\\qquad\n\\lVert\\Delta_n\\rVert_\\diamond\n=\\sup_{\\substack{\\sigma\\succeq 0\\\\\\operatorname{Tr}\\sigma=1}}\n\\bigl\\lVert(\\Delta_n\\otimes\\operatorname{id}_{R})(\\sigma)\\bigr\\rVert_1 .\n$$\n其中 $\\sigma$ 遍历 $(A\\otimes C)^{\\otimes n}\\otimes R$ 上的所有量子态，参考系统 $R$ 的维数为 $4^n$，$\\lVert\\cdot\\rVert_1$ 表示迹范数。\n\n问并行量子 Chernoff 指数\n$$\nC^{\\mathbb P}(\\mathcal M,\\overline{\\mathcal M})\n= \\lim_{n\\to\\infty}-\\frac{1}{n}\\log_2 P_{e,\\mathbb P}^{(n)}\n$$\n是否等于 $1$？极限在扩展实数中取，约定 $-\\log_2 0=+\\infty$。",
+      "title": "Salek–Hayashi–Winter 关于 Harrow 信道对并行量子 Chernoff 指数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-192740-F105-HarrowParallelChernoffExponent",
+  "review_scope": {
+    "boundary_cases": "Zero error contributes positive infinity for every positive call count. The zeroth call count in the natural-indexed sequence is irrelevant at infinity.",
+    "correspondence": {
+      "conclusion": "The optimal per-use error exponent converges to one in the extended reals.",
+      "correspondence": "The source output branches match the matrix entries, the source optimization matches the stabilized trace-norm supremum, and the proposed limiting value identifies the same equality.",
+      "definitions": "The target gives complex-linear maps on the ordered qubits, their matrix-unit tensor powers, the input-sized reference norm, and the base-two equal-prior error exponent.",
+      "hypotheses": "The channel pair and equal priors are fixed. Every positive number of parallel uses permits an arbitrary joint density matrix with an input-sized reference.",
+      "reviewer": "site-review-hbBLK76AKUJKmPnDE0L8beUc2-u7YhBi_o-tTL4izjY",
+      "scope": "The claim covers the fixed pair and the parallel Chernoff equality in Example Five. The adaptive result and the broader questions in the conclusion remain separate statements.",
+      "source_statement": "The final paragraph of Example Five on page fourteen conjectures that the achievable parallel Chernoff rate of one is optimal for the two channels defined on page thirteen."
+    },
+    "dependencies": "The source defines the minimum equal-prior error through the diamond norm and uses base-two logarithms. The frozen target uses the trace of the positive Gram square root and Mathlib extended real arithmetic.",
+    "domains": "Finite-dimensional complex density matrices on the channel inputs and an equally sized reference, natural call counts tending to infinity, and extended real exponents.",
+    "nonvacuity": "Normalized basis projectors supply admissible joint input states at every positive call count. The limit statement compares the optimized sequence with a finite, explicitly given point.",
+    "preparer": "site-publication-603ce35caaffc0beb458eb2a4cbb4a01395af368",
+    "reviewer": "site-review-hbBLK76AKUJKmPnDE0L8beUc2-u7YhBi_o-tTL4izjY",
+    "source_sha256": "89ff5a078c2d11a18b2cc397eb73bf91cf3cbe02286f6817936102a7dfa2c89e",
+    "target_digest": "03f54beb574417fe46bb0682c1652f61454793f808c0b40970898dec9e2b45af"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Farzin Salek",
+      "Masahito Hayashi",
+      "Andreas Winter"
+    ],
+    "locator": "§IV.B, Example 5, final paragraph on printed and PDF p. 14. The channel definitions are on p. 13. The equal-prior parallel error and Chernoff limit are defined in §IV.A, p. 11.",
+    "path": "README.md",
+    "prior_credit": "Harrow et al. defined the channel pair. Salek, Hayashi and Winter give a base-two lower bound of 1 and an upper bound of approximately 13.83, and conjecture that the lower bound is sharp. TrureTuring refutes the conjecture in the cited fixed declaration.",
+    "revision": "603ce35caaffc0beb458eb2a4cbb4a01395af368",
+    "sha256": "89ff5a078c2d11a18b2cc397eb73bf91cf3cbe02286f6817936102a7dfa2c89e"
+  },
+  "source_digest": "89ff5a078c2d11a18b2cc397eb73bf91cf3cbe02286f6817936102a7dfa2c89e",
+  "sources": {
+    "README.md": {
+      "sha256": "89ff5a078c2d11a18b2cc397eb73bf91cf3cbe02286f6817936102a7dfa2c89e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix Filter\nopen scoped BigOperators Topology ComplexOrder MatrixOrder ENNReal\n\nabbrev HarrowParallelChernoff.MatrixMap (A B R : Type*) [Semiring R] :=\n  Matrix A A R →ₗ[R] Matrix B B R\n\n/-- The tensor product of two maps on square matrices, with the row and column indices grouped\n    by input or output system. -/\nnoncomputable def HarrowParallelChernoff.kron\n    {A B C D R : Type*} [Fintype A] [DecidableEq A] [Fintype B] [Fintype C]\n    [Fintype D] [DecidableEq C] [CommSemiring R]\n    (M₁ : HarrowParallelChernoff.MatrixMap A B R)\n    (M₂ : HarrowParallelChernoff.MatrixMap C D R) :\n    HarrowParallelChernoff.MatrixMap (A × C) (B × D) R :=\n  let h₁ :=\n    (LinearMap.toMatrix\n      (Module.Basis.tensorProduct (Matrix.stdBasis R A A) (Matrix.stdBasis R C C))\n      (Module.Basis.tensorProduct (Matrix.stdBasis R B B) (Matrix.stdBasis R D D)))\n      (TensorProduct.map M₁ M₂);\n  let r₁ := Equiv.prodProdProdComm B B D D;\n  let r₂ := Equiv.prodProdProdComm A A C C;\n  let h₂ := Matrix.reindex r₁ r₂ h₁;\n  Matrix.toLin (Matrix.stdBasis R (A × C) (A × C)) (Matrix.stdBasis R (B × D) (B × D)) h₂\n\n/-- Trace norm, given by the trace of the positive square root of the Gram matrix. -/\nnoncomputable def HarrowParallelChernoff.traceNorm {m n R : Type*}\n    [Fintype m] [Fintype n] [RCLike R] (A : Matrix m n R) : ℝ :=\n  open MatrixOrder in\n  RCLike.re (CFC.sqrt (Aᴴ * A)).trace\n\n/-- Example 5, with the input factors ordered as A, C. -/\nnoncomputable def HarrowParallelChernoff.harrowM : HarrowParallelChernoff.MatrixMap (Fin 2 × Fin 2) (Fin 2) ℂ where\n  toFun x := fun c d =>\n    if c = d then\n      (if c = 0 then x (0, 0) (0, 0) + x (1, 0) (1, 0) + x (0, 1) (0, 1) else 0) +\n        x (1, 1) (1, 1) / 2\n    else 0\n  map_add' := by\n    intro x y\n    ext c d\n    change (if c = d then\n      (if c = 0 then (x + y) (0, 0) (0, 0) + (x + y) (1, 0) (1, 0) + (x + y) (0, 1) (0, 1) else 0) +\n        (x + y) (1, 1) (1, 1) / 2\n    else 0) = (if c = d then\n      (if c = 0 then x (0, 0) (0, 0) + x (1, 0) (1, 0) + x (0, 1) (0, 1) else 0) +\n        x (1, 1) (1, 1) / 2\n    else 0) + (if c = d then\n      (if c = 0 then y (0, 0) (0, 0) + y (1, 0) (1, 0) + y (0, 1) (0, 1) else 0) +\n        y (1, 1) (1, 1) / 2\n    else 0)\n    simp only [Matrix.add_apply]\n    split_ifs <;> ring\n  map_smul' := by\n    intro r x\n    ext c d\n    change (if c = d then\n      (if c = 0 then\n        (r • x) (0, 0) (0, 0) + (r • x) (1, 0) (1, 0) + (r • x) (0, 1) (0, 1) else 0) +\n        (r • x) (1, 1) (1, 1) / 2\n    else 0) = r * (if c = d then\n      (if c = 0 then x (0, 0) (0, 0) + x (1, 0) (1, 0) + x (0, 1) (0, 1) else 0) +\n        x (1, 1) (1, 1) / 2\n    else 0)\n    simp only [Matrix.smul_apply, smul_eq_mul]\n    split_ifs <;> ring\n\n/-- The second channel of Example 5, including the off-diagonal A entries. -/\nnoncomputable def HarrowParallelChernoff.harrowMbar : HarrowParallelChernoff.MatrixMap (Fin 2 × Fin 2) (Fin 2) ℂ where\n  toFun x := fun c d =>\n    (x (0, 0) (0, 0) + x (1, 0) (1, 0)) / 2 +\n    (if c = 1 ∧ d = 1 then\n      (x (0, 1) (0, 1) + x (0, 1) (1, 1) + x (1, 1) (0, 1) + x (1, 1) (1, 1)) / 2\n    else 0) +\n    (if c = d then\n      (x (0, 1) (0, 1) - x (0, 1) (1, 1) - x (1, 1) (0, 1) + x (1, 1) (1, 1)) / 4\n    else 0)\n  map_add' := by\n    intro x y\n    ext c d\n    change (((x + y) (0, 0) (0, 0) + (x + y) (1, 0) (1, 0)) / 2 +\n    (if c = 1 ∧ d = 1 then\n      ((x + y) (0, 1) (0, 1) + (x + y) (0, 1) (1, 1) + (x + y) (1, 1) (0, 1) + (x +\n      y) (1, 1) (1, 1)) / 2\n    else 0) +\n    (if c = d then\n      ((x + y) (0, 1) (0, 1) - (x + y) (0, 1) (1, 1) - (x + y) (1, 1) (0, 1) + (x +\n      y) (1, 1) (1, 1)) / 4\n    else 0)) = ((x (0, 0) (0, 0) + x (1, 0) (1, 0)) / 2 +\n    (if c = 1 ∧ d = 1 then\n      (x (0, 1) (0, 1) + x (0, 1) (1, 1) + x (1, 1) (0, 1) + x (1, 1) (1, 1)) / 2\n    else 0) +\n    (if c = d then\n      (x (0, 1) (0, 1) - x (0, 1) (1, 1) - x (1, 1) (0, 1) + x (1, 1) (1, 1)) / 4\n    else 0)) + ((y (0, 0) (0, 0) + y (1, 0) (1, 0)) / 2 +\n    (if c = 1 ∧ d = 1 then\n      (y (0, 1) (0, 1) + y (0, 1) (1, 1) + y (1, 1) (0, 1) + y (1, 1) (1, 1)) / 2\n    else 0) +\n    (if c = d then\n      (y (0, 1) (0, 1) - y (0, 1) (1, 1) - y (1, 1) (0, 1) + y (1, 1) (1, 1)) / 4\n    else 0))\n    simp only [Matrix.add_apply]\n    split_ifs <;> ring\n  map_smul' := by\n    intro r x\n    ext c d\n    change (((r • x) (0, 0) (0, 0) + (r • x) (1, 0) (1, 0)) / 2 +\n    (if c = 1 ∧ d = 1 then\n      ((r • x) (0, 1) (0, 1) + (r • x) (0, 1) (1, 1) + (r • x) (1, 1) (0, 1) +\n      (r • x) (1, 1) (1, 1)) / 2\n    else 0) +\n    (if c = d then\n      ((r • x) (0, 1) (0, 1) - (r • x) (0, 1) (1, 1) - (r • x) (1, 1) (0, 1) +\n      (r • x) (1, 1) (1, 1)) / 4\n    else 0)) = r * ((x (0, 0) (0, 0) + x (1, 0) (1, 0)) / 2 +\n    (if c = 1 ∧ d = 1 then\n      (x (0, 1) (0, 1) + x (0, 1) (1, 1) + x (1, 1) (0, 1) + x (1, 1) (1, 1)) / 2\n    else 0) +\n    (if c = d then\n      (x (0, 1) (0, 1) - x (0, 1) (1, 1) - x (1, 1) (0, 1) + x (1, 1) (1, 1)) / 4\n    else 0))\n    simp only [Matrix.smul_apply, smul_eq_mul]\n    split_ifs <;> ring\n\n/-- The tensor power specified on all matrix units, including n = 0. -/\nnoncomputable def HarrowParallelChernoff.tensorPow {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ]\n    (φ : HarrowParallelChernoff.MatrixMap ι κ ℂ) (n : ℕ) :\n    HarrowParallelChernoff.MatrixMap (Fin n → ι) (Fin n → κ) ℂ where\n  toFun x := fun c d => ∑ a, ∑ b, x a b * ∏ k, φ (single (a k) (b k) 1) (c k) (d k)\n  map_add' := by\n    intro x y\n    ext c d\n    change (∑ a, ∑ b, (x + y) a b * ∏ k,\n      φ (single (a k) (b k) 1) (c k) (d k)) =\n      (∑ a, ∑ b, x a b * ∏ k, φ (single (a k) (b k) 1) (c k) (d k)) +\n      (∑ a, ∑ b, y a b * ∏ k, φ (single (a k) (b k) 1) (c k) (d k))\n    simp only [Matrix.add_apply, add_mul, Finset.sum_add_distrib]\n  map_smul' := by\n    intro r x\n    ext c d\n    change (∑ a, ∑ b, (r • x) a b * ∏ k,\n      φ (single (a k) (b k) 1) (c k) (d k)) =\n      r * (∑ a, ∑ b, x a b * ∏ k, φ (single (a k) (b k) 1) (c k) (d k))\n    simp only [Matrix.smul_apply, smul_eq_mul, Finset.mul_sum, mul_assoc]\n\n/-- Stabilization by an input-sized reference, optimized over every density matrix. -/\nnoncomputable def HarrowParallelChernoff.diamondNorm {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ]\n    (φ : HarrowParallelChernoff.MatrixMap ι κ ℂ) : ℝ≥0∞ :=\n  sSup {r | ∃ ρ : Matrix (ι × ι) (ι × ι) ℂ,\n    ρ.PosSemidef ∧ ρ.trace = 1 ∧\n      r = ENNReal.ofReal (HarrowParallelChernoff.traceNorm\n        (HarrowParallelChernoff.kron φ (LinearMap.id : HarrowParallelChernoff.MatrixMap ι ι ℂ) ρ))}\n\n/-- The source's equal-prior parallel discrimination error, in nonnegative extended reals. -/\nnoncomputable def HarrowParallelChernoff.parallelError (n : ℕ) : ℝ≥0∞ :=\n  (1 - HarrowParallelChernoff.diamondNorm\n    (HarrowParallelChernoff.tensorPow HarrowParallelChernoff.harrowM n -\n      HarrowParallelChernoff.tensorPow HarrowParallelChernoff.harrowMbar n) / 2) / 2\n\n/-- Base-two error exponent; zero error has exponent +infinity at every positive n. -/\nnoncomputable def HarrowParallelChernoff.exponent (n : ℕ) : EReal :=\n  (((n : ℝ) * Real.log 2)⁻¹ : ℝ) * (-ENNReal.log (HarrowParallelChernoff.parallelError n))\n\n/-- Salek–Hayashi–Winter's conjecture in the last paragraph of Example 5. -/\ndef wishpool_target_prop : Prop :=\n  Tendsto HarrowParallelChernoff.exponent atTop (𝓝 (1 : EReal))\n",
+    "state": "preparing",
+    "target_digest": "03f54beb574417fe46bb0682c1652f61454793f808c0b40970898dec9e2b45af"
+  },
+  "target_id": "proposition"
+}
