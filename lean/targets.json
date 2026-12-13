@@ -24,6 +24,30 @@
           "value": "该猜想问，两份零基向量的张量积作为输入时得到的两种纯输出态，是否给出最优的渐近并行判别速率。这对信道可用两次自适应调用无误区分。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero error contributes positive infinity for every positive call count. The zeroth call count in the natural-indexed sequence is irrelevant at infinity.",
+        "correspondence": {
+          "conclusion": "The optimal per-use error exponent converges to one in the extended reals.",
+          "correspondence": "The source output branches match the matrix entries, the source optimization matches the stabilized trace-norm supremum, and the proposed limiting value identifies the same equality.",
+          "definitions": "The target gives complex-linear maps on the ordered qubits, their matrix-unit tensor powers, the input-sized reference norm, and the base-two equal-prior error exponent.",
+          "hypotheses": "The channel pair and equal priors are fixed. Every positive number of parallel uses permits an arbitrary joint density matrix with an input-sized reference.",
+          "reviewer": "site-review-hbBLK76AKUJKmPnDE0L8beUc2-u7YhBi_o-tTL4izjY",
+          "scope": "The claim covers the fixed pair and the parallel Chernoff equality in Example Five. The adaptive result and the broader questions in the conclusion remain separate statements.",
+          "source_statement": "The final paragraph of Example Five on page fourteen conjectures that the achievable parallel Chernoff rate of one is optimal for the two channels defined on page thirteen."
+        },
+        "dependencies": "The source defines the minimum equal-prior error through the diamond norm and uses base-two logarithms. The frozen target uses the trace of the positive Gram square root and Mathlib extended real arithmetic.",
+        "domains": "Finite-dimensional complex density matrices on the channel inputs and an equally sized reference, natural call counts tending to infinity, and extended real exponents.",
+        "evidence": {
+          "audit_sha256": "5a2dfb90997210d8cddadbec840ef22fa308a027a7dc5af54c8b02605065f141",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9efd359d44d75c30abdb55b18e85ed7c56ffbe4ac44ff642eb2dd7eeb1f0e1f3"
+        },
+        "nonvacuity": "Normalized basis projectors supply admissible joint input states at every positive call count. The limit statement compares the optimized sequence with a finite, explicitly given point.",
+        "preparer": "site-publication-603ce35caaffc0beb458eb2a4cbb4a01395af368",
+        "reviewer": "site-review-hbBLK76AKUJKmPnDE0L8beUc2-u7YhBi_o-tTL4izjY",
+        "source_sha256": "89ff5a078c2d11a18b2cc397eb73bf91cf3cbe02286f6817936102a7dfa2c89e",
+        "target_digest": "03f54beb574417fe46bb0682c1652f61454793f808c0b40970898dec9e2b45af"
+      },
       "source": {
         "authors": [
           "Farzin Salek",
@@ -36,7 +60,7 @@
         "revision": "603ce35caaffc0beb458eb2a4cbb4a01395af368",
         "sha256": "89ff5a078c2d11a18b2cc397eb73bf91cf3cbe02286f6817936102a7dfa2c89e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "03f54beb574417fe46bb0682c1652f61454793f808c0b40970898dec9e2b45af"
     }
   }
