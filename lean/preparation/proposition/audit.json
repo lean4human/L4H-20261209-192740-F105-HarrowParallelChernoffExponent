@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Every off-diagonal output entry is zero. Each computational-basis projector gives the output specified by its control and input labels.",
+      "clause": "first-channel",
+      "conclusion": "The first map has diagonal output and gives each diagonal half of the last input diagonal entry.",
+      "definitions": "The two control-zero diagonal entries and the first control-one diagonal entry go to the zero output. The last diagonal entry goes to the maximally mixed output.",
+      "dependencies": "The matrix linear map over the complex numbers has addition and scalar multiplication proved for its entry formula.",
+      "hypotheses": "Each input index is a pair of binary labels with qubit A first and control qubit C second.",
+      "nonvacuity": "Each computational-basis projector is an allowed input. Computational and superposition projectors span the complex matrix space on each qubit, so their products determine the complex-linear extension.",
+      "quantifiers": "The formula holds on each product density matrix and the resulting complex-linear map acts on every two-qubit matrix.",
+      "scope_and_credit": "Harrow and coauthors introduced the channel pair. Example Five on page thirteen gives this concrete map.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The control-zero contribution occurs in all four output entries, including the off-diagonal entries of the plus projector. The minus branch contributes equally to both diagonals, and the plus branch contributes to the output-one diagonal.",
+      "clause": "second-channel",
+      "conclusion": "The plus expectation goes to output one. The minus expectation produces the maximally mixed output with a net factor of one quarter on each diagonal.",
+      "definitions": "The control-zero block produces the plus projector. In the control-one block, the plus expectation sums all entries and the minus expectation changes the off-diagonal signs.",
+      "dependencies": "The entry formula includes the entire control-one block and the structure fields give its complex-linear extension.",
+      "hypotheses": "The target uses the Hadamard basis on the first qubit in the control-one branch and the computational basis on the control qubit.",
+      "nonvacuity": "The computational and Hadamard basis projectors are valid inputs, and their products lie in the domain of the displayed definition.",
+      "quantifiers": "The source specifies every product density matrix. The complex-linear extension fixes all output entries on the matrix space.",
+      "scope_and_credit": "The barred channel is the second map in Example Five on page thirteen. Attribution for the pair follows the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty index at zero uses gives the usual empty product, and the at-top limit depends only on positive counts.",
+      "clause": "parallel-tensor-powers",
+      "conclusion": "The entry formula defines the two channel powers on arbitrary joint input matrices and the error formula uses their difference.",
+      "definitions": "The target multiplies channel entries coordinate by coordinate on tensor products of matrix units and sums with all input matrix coefficients.",
+      "dependencies": "The complex matrix-unit basis and the finitary product over the positions determine the tensor power of the specified linear map.",
+      "hypotheses": "Each use acts as the same fixed first or second map, with one tensor factor for each position.",
+      "nonvacuity": "Every copy count has computational-basis strings, including the constant string of pairs of zero labels.",
+      "quantifiers": "The source uses every positive integer copy count. The target defines the parallel maps for every natural copy count.",
+      "scope_and_credit": "The tensor powers encode the parallel uses in Section Four, subsection A of Salek, Hayashi and Winter.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Gram-matrix square root and trace also apply to a singular matrix. A zero output of the amplified channel difference has trace norm zero.",
+      "clause": "trace-norm",
+      "conclusion": "With the local operator-norm scope the functional calculus expresses the trace norm used in the diamond-norm formula. The public helper signature and the real-valued result agree with the frozen mathematical statement.",
+      "definitions": "The output is the real part of the trace of the positive square root of the conjugate transpose times the matrix, which sums its singular values.",
+      "dependencies": "The matrix order and the scoped Euclidean operator norm supply the structures for Mathlib's continuous functional calculus on self-adjoint square matrices. Classical decidable equality is local to the column index.",
+      "hypotheses": "A Gram matrix is positive semidefinite and self-adjoint for every input. The square Gram matrix is indexed by the column type, whose decidable equality is supplied inside the definition.",
+      "nonvacuity": "For a matrix unit on a nonempty finite system, the Gram matrix is a rank-one diagonal projector, so its trace norm is one.",
+      "quantifiers": "The helper takes an arbitrary rectangular matrix over an RCLike scalar field with finite row and column types. Its uses in the parallel optimization have complex entries.",
+      "scope_and_credit": "The trace norm expresses the state discrimination formula in Section Four, subsection A. The local instance settings implement the same expression used in the fixed Trureturing trace-norm definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive semidefiniteness includes rank-deficient density matrices. A zero output difference contributes zero to the supremum.",
+      "clause": "stabilized-diamond-norm",
+      "conclusion": "The stabilized trace-norm expression includes all entangled joint channel-input and reference states allowed in parallel discrimination.",
+      "definitions": "The tensor map groups each channel index with the corresponding reference index and acts by the identity on the reference. The supremum takes the trace norm of this amplified output over the entire density domain.",
+      "dependencies": "Matrix reindexing groups channel and reference row and column labels. Mathlib supplies the matrix square root and extended-real supremum.",
+      "hypotheses": "The channel difference is Hermiticity preserving. Input-dimension stabilization and density-operator optimization apply to that map.",
+      "nonvacuity": "A rank-one projector onto any joint input-reference basis vector has positive semidefiniteness and trace one.",
+      "quantifiers": "The supremum ranges over every positive semidefinite trace-one matrix on the combined channel input and a reference of the same dimension.",
+      "scope_and_credit": "Section Four, subsection A uses pure states with an input-sized reference. Every mixed state decomposes into pure states and convexity of the trace norm bounds its value by a pure-state optimum, so the two optimizations agree.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trace norm of the difference of output density matrices lies between zero and two. Truncated subtraction agrees with ordinary subtraction in this interval. The error is one half at norm zero and zero at norm two.",
+      "clause": "equal-prior-parallel-error",
+      "conclusion": "The equal-prior formula takes half of one minus half of the norm. Both divisions by two match the paper.",
+      "definitions": "The target forms the first tensor power minus the second tensor power and uses the stabilized diamond norm of that difference.",
+      "dependencies": "This expression depends on the two tensor powers and the full stabilized norm from the preceding definitions.",
+      "hypotheses": "The prior for each alternative is one half and the same channel is used at all parallel positions under that alternative.",
+      "nonvacuity": "The joint density-input domain contains trace-one computational-basis projectors at each positive copy count.",
+      "quantifiers": "For every positive copy count the paper optimizes the equal-prior error over the full parallel discrimination strategy.",
+      "scope_and_credit": "The error formula comes from Section Four, subsection A. The frozen assumptions specify one half for both alternatives.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero error leads to positive infinity for positive use counts. The at-top filter ignores the value at the natural index zero.",
+      "clause": "base-two-normalization",
+      "conclusion": "The normalized values are extended real numbers and implement the negative base-two logarithm per channel use.",
+      "definitions": "The reciprocal of the real copy count times the natural logarithm of two converts the negative logarithm to the rate in bits.",
+      "dependencies": "The exponent uses the fixed parallel error, the natural real logarithm for the base change and the extended logarithm for the error.",
+      "hypotheses": "The logarithm acts on the optimal equal-prior parallel error. For positive use counts the normalizing factor is positive.",
+      "nonvacuity": "The normalization is defined for every positive natural copy count, including zero error through the extended logarithm.",
+      "quantifiers": "For each positive copy count the exponent divides the negative logarithm by that same count before taking the sequence limit.",
+      "scope_and_credit": "Page seven fixes the base-two convention for the logarithm. Page eleven defines the parallel Chernoff exponent from the sequence of optimal errors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An infinite limit or failure of convergence both make the assertion of convergence to one false.",
+      "clause": "limit-equals-one",
+      "conclusion": "The frozen target asserts convergence to the extended-real value one, the candidate value conjectured to be optimal.",
+      "definitions": "The sequence is the normalized optimal equal-prior parallel error exponent for the two fixed maps.",
+      "dependencies": "The target uses Mathlib convergence along the natural at-top filter and the neighborhood filter at the extended-real value one.",
+      "hypotheses": "The conjecture concerns the fixed Example Five pair in the parallel setting. The Lean proposition makes no assumption of convergence.",
+      "nonvacuity": "There are arbitrarily large positive natural copy counts, each with a defined extended-real exponent.",
+      "quantifiers": "The at-top filter uses the full tail of the sequence of natural copy counts, so the assertion requires convergence of that sequence.",
+      "scope_and_credit": "Salek, Hayashi and Winter proposed the equality at the end of Example Five on page fourteen. The cited Trureturing theorem later refutes convergence to one.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1cad479dbc2213c0b56247372b8ce711fc3fdc5625a1a8931dbcb31394ced8bc",
+  "repository": "lean4human/L4H-20261209-192740-F105-HarrowParallelChernoffExponent",
+  "reviewer_operation": "site-review-cVFeeTl5Xp5zxTvT0Jde40Yn6M8rg9XkRD7oSHqfEpc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived version-three paper on page seven fixes the logarithm base. Page eleven fixes the equal-prior error, the input-sized reference and the parallel exponent. Page thirteen specifies the two maps and their linear extension, and the last paragraph of Example Five on page fourteen conjectures that the achievable lower bound of one is optimal. The eight clauses account for both channel formulas, the full tensor powers, the trace norm, all stabilized density inputs, the equal-prior error, the base-two normalization including zero error, and convergence to one. Optimizing a convex trace norm over all densities agrees with the pure-state optimum stated on page eleven. The positive-count tail, both language versions and the explicit extended-real limit refer to the same complete question.",
+  "source_digest": "2eceb61993117e72a79fe88d381807799361134ec1f445bedf3f35aa4e0df148",
+  "target_id": "proposition"
+}

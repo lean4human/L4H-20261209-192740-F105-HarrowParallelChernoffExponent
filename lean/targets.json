@@ -24,6 +24,30 @@
           "value": "该猜想问，两份零基向量的张量积作为输入时得到的两种纯输出态，是否给出最优的渐近并行判别速率。这对信道可用两次自适应调用无误区分。"
         }
       },
+      "review": {
+        "boundary_cases": "For positive use counts a zero error gives positive infinity. The natural sequence includes a zero-use index through the empty tensor power. The at-top limit depends on the values at positive use counts.",
+        "correspondence": {
+          "conclusion": "The full sequence of optimal parallel error exponents converges in the extended real line to one bit per use.",
+          "correspondence": "The two finite matrix maps realize the six source projector terms in input order A then C. The tensor and reference definitions implement the parallel discrimination optimization from page eleven, and the two error factors and logarithm convention give the conjectured rate on page fourteen.",
+          "definitions": "The two measure-and-prepare channels, their tensor powers, the input-sized reference, the trace norm and diamond norm, the equal-prior error and the base-two logarithm specify the exponent.",
+          "hypotheses": "The two complex channels are fixed. At every positive natural copy count the two alternatives have equal prior and any joint state of the combined input and an input-sized reference is allowed.",
+          "reviewer": "site-review-cVFeeTl5Xp5zxTvT0Jde40Yn6M8rg9XkRD7oSHqfEpc",
+          "scope": "The equality refers to the fixed channel pair and the optimal parallel rate. The two-use adaptive strategy supplies motivation. The cited subsequent refutation concerns the same equality.",
+          "source_statement": "The closing paragraph of Example Five on page fourteen conjectures that the rate of one bit per use obtained from the two pure outputs is the optimal parallel quantum Chernoff exponent."
+        },
+        "dependencies": "Mathlib supplies the complex matrix algebra, matrix order, continuous functional calculus, extended logarithm and convergence. The Trureturing theorem is cited as a separate answer to the original question.",
+        "domains": "Both channel maps and the density matrices are over the complex field. Each parallel input has dimension four to the power of the use count, with a reference of that same dimension. The error is a nonnegative extended real and the exponent is an extended real.",
+        "evidence": {
+          "audit_sha256": "71dcc90c71a597539898b338422529afe809cb6407132e24fd8e7fa291ec0f00",
+          "owner_pull_request": 2,
+          "proposal_sha256": "1cad479dbc2213c0b56247372b8ce711fc3fdc5625a1a8931dbcb31394ced8bc"
+        },
+        "nonvacuity": "At each positive use count the joint density domain contains computational-basis projectors of trace one. The optimization includes all joint states, and positive use counts are unbounded.",
+        "preparer": "site-publication-d14b21e104b7af21543dffc9481e73997af53ec0",
+        "reviewer": "site-review-cVFeeTl5Xp5zxTvT0Jde40Yn6M8rg9XkRD7oSHqfEpc",
+        "source_sha256": "2eceb61993117e72a79fe88d381807799361134ec1f445bedf3f35aa4e0df148",
+        "target_digest": "da1e89621e20dec381269bb52332731017538f72bc2f77405a7a82b6ee8c9008"
+      },
       "source": {
         "authors": [
           "Farzin Salek",
@@ -36,7 +60,7 @@
         "revision": "d14b21e104b7af21543dffc9481e73997af53ec0",
         "sha256": "2eceb61993117e72a79fe88d381807799361134ec1f445bedf3f35aa4e0df148"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "da1e89621e20dec381269bb52332731017538f72bc2f77405a7a82b6ee8c9008"
     }
   }
