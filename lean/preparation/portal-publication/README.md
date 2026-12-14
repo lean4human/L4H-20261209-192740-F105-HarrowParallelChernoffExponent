@@ -56,7 +56,7 @@ Location: §IV.B, Example 5, final paragraph on printed and PDF p. 14. The chann
 
 Harrow et al. defined the channel pair. Salek, Hayashi and Winter give a base-two lower bound of 1 and an upper bound of approximately 13.83, and conjecture that the lower bound is sharp. TrureTuring refutes the conjecture in the cited fixed declaration.
 
-Previous manuscript commit: `a5ee6815a1150264380b8823e7215629172feb98`
+Previous manuscript commit: `603ce35caaffc0beb458eb2a4cbb4a01395af368`
 
 ## 中文题面
 

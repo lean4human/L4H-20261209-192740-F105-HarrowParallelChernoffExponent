@@ -24,10 +24,12 @@ noncomputable def HarrowParallelChernoff.kron
   let h₂ := Matrix.reindex r₁ r₂ h₁;
   Matrix.toLin (Matrix.stdBasis R (A × C) (A × C)) (Matrix.stdBasis R (B × D) (B × D)) h₂
 
+open scoped Matrix.Norms.L2Operator in
 /-- Trace norm, given by the trace of the positive square root of the Gram matrix. -/
 noncomputable def HarrowParallelChernoff.traceNorm {m n R : Type*}
     [Fintype m] [Fintype n] [RCLike R] (A : Matrix m n R) : ℝ :=
   open MatrixOrder in
+  letI : DecidableEq n := Classical.decEq n
   RCLike.re (CFC.sqrt (Aᴴ * A)).trace
 
 /-- Example 5, with the input factors ordered as A, C. -/
