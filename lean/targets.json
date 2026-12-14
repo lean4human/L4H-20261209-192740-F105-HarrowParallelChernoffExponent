@@ -33,11 +33,11 @@
         "locator": "§IV.B, Example 5, final paragraph on printed and PDF p. 14. The channel definitions are on p. 13. The equal-prior parallel error and Chernoff limit are defined in §IV.A, p. 11.",
         "path": "README.md",
         "prior_credit": "Harrow et al. defined the channel pair. Salek, Hayashi and Winter give a base-two lower bound of 1 and an upper bound of approximately 13.83, and conjecture that the lower bound is sharp. TrureTuring refutes the conjecture in the cited fixed declaration.",
-        "revision": "603ce35caaffc0beb458eb2a4cbb4a01395af368",
-        "sha256": "89ff5a078c2d11a18b2cc397eb73bf91cf3cbe02286f6817936102a7dfa2c89e"
+        "revision": "d14b21e104b7af21543dffc9481e73997af53ec0",
+        "sha256": "2eceb61993117e72a79fe88d381807799361134ec1f445bedf3f35aa4e0df148"
       },
       "state": "preparing",
-      "target_digest": "03f54beb574417fe46bb0682c1652f61454793f808c0b40970898dec9e2b45af"
+      "target_digest": "da1e89621e20dec381269bb52332731017538f72bc2f77405a7a82b6ee8c9008"
     }
   }
 }
